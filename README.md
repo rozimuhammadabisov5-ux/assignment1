@@ -48,4 +48,6 @@ go vet ./...
 go test ./...
 ```
 
-All commands completed without errors. Automated tests have not been written yet.
+All commands completed without errors. 
+Automated tests were written for all four packages.
+All tests passed successfully.

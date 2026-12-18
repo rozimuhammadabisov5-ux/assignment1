@@ -1,80 +1,129 @@
-## Checkpoint – week 2 practice, 18.12.2026
+# DECISIONS – Assignment 1: Go Basics
 
-Ruzimuhammad, SE-2501. Reviewer: Ramazan.
+**Name:** Ruzimukhammad Abishov  
+**Group:** SE-2501  
+**Course:** Advanced Programming 1  
+**Reviewer:** Ramazan
 
-### Summary
+## 1. Why does each collection fit its job?
 
-- Ping-pong: answered 3 card(s) (✓ 2, ~ 1, ✗ 0), asked or judged 3.
-- Sabotage: found the bug in 0:03, 0 hint(s) – Deposit loses its star.
+In `library/library.go`, I used `map[string]Book` because every book has a unique ID. This makes it easy to find a book and check whether it exists. In `bank/bank.go`, I used `[]Transaction` because transactions are added one after another. A slice keeps their order and allows me to add new transactions using `append`. If I used a slice for books, finding a book by ID would require searching through the collection.
+
+## 2. Which method must have a pointer receiver?
+
+In `bank/bank.go`, the `Deposit()` method uses a pointer receiver: `func (b *BankAccount) Deposit(amount float64) error`. It needs to modify the original account balance and transaction history. With a value receiver, the method would work with a copy of the account, so changes would not affect the original account. I checked this by depositing money and then checking the balance. The same pointer receiver approach is used in `Withdraw()`.
+
+## 3. How does ListEmployees print the right details?
+
+In `company/company.go`, the `Company` struct stores employees in `map[uint64]Employee`. Both `FullTimeEmployee` and `PartTimeEmployee` implement the `Employee` interface through the `GetDetails() string` method. In `ListEmployees()`, I use a loop and call `employee.GetDetails()`. Go automatically calls the correct method depending on the actual employee type. This allows me to work with both employee types through one interface.
+
+## 4. How would you list available books in the order they were added?
+
+I would keep the `map[string]Book` in `library/library.go` for finding books by ID. I would also add a new field called `BookOrder []string` to the `Library` struct. In `AddBook()`, I would append each new book ID to this slice. Then `ListAvailableBooks()` would loop through `BookOrder`, get each book from the map and return only books that are not borrowed. This would preserve the order in which the books were added.
+
+## 5. What did the reviewer find and what changed?
+
+During the week 2 practice checkpoint on 18 December 2026, reviewer Ramazan checked my project. All four official checks passed: the main menu and `go vet`, Library error handling, the 3-4-5 triangle calculation and Bank edge cases. The requirements sweep also showed that all requirements were OK. The reviewer did not find any problems that needed changes in my Go code. I added the checkpoint results to this document and completed the project documentation.
+
+---
+
+# Week 2 Checkpoint – 18.12.2026
+
+**Student:** Ruzimuhammad  
+**Group:** SE-2501  
+**Reviewer:** Ramazan
+
+## Summary
+
+- Ping-pong: answered 3 cards (2 correct, 1 partially correct, 0 incorrect).
+- Sabotage: found the bug in 0:03 with no hints – Deposit loses its star.
 - Change race: Hexagon – 3/3 tests in 0:07.
-- Recall: 5 of 5 answers about my code exactly right.
+- Recall: 5 out of 5 answers about my code were correct.
 
-### Official check (A1 handout)
+## Official check (A1 handout)
 
-| #   | Check                | Result | Note |
-| --- | -------------------- | ------ | ---- |
-| 1   | go run, menu, go vet | Passed | –    |
-| 2   | Library errors       | Passed | –    |
-| 3   | Shapes 3-4-5         | Passed | –    |
-| 4   | Bank edge cases      | Passed | –    |
+| # | Check | Result |
+|---|---|---|
+| 1 | go run, menu, go vet | Passed |
+| 2 | Library errors | Passed |
+| 3 | Shapes 3-4-5 | Passed |
+| 4 | Bank edge cases | Passed |
 
-- The clearest name, and why: `ListAvailableBooks` — the name clearly explains that the function displays only available books.
-- The least clear name, and why: `e` — this name is not clear because it does not explain what the variable stores. `employee` would be easier to understand.
+## Code naming review
 
-#### Requirements sweep
+**The clearest name:**
 
-| ID  | Requirement                                                                       | Result | Note |
-| --- | --------------------------------------------------------------------------------- | ------ | ---- |
-| P1  | Four lowercase packages; only main.go has package main                            | OK     | –    |
-| P2  | go run . works and go vet ./... is clean                                          | OK     | –    |
-| L1  | Book has ID (string), Title, Author, IsBorrowed (bool)                            | OK     | –    |
-| L2  | Library keeps a map[string]Book; NewLibrary() *Library makes the map              | OK     | –    |
-| L3  | AddBook refuses a duplicate ID                                                    | OK     | –    |
-| L4  | BorrowBook refuses a missing or already borrowed book                             | OK     | –    |
-| L5  | ReturnBook refuses a missing or not borrowed book                                 | OK     | –    |
-| L6  | ListAvailableBooks shows only books that are not borrowed                         | OK     | –    |
-| L7  | Menu: Add, Borrow, Return, List available, Back                                   | OK     | –    |
-| S1  | Shape interface with Area() and Perimeter() (float64)                             | OK     | –    |
-| S2  | Rectangle, Circle, Square, Triangle implement Shape; triangle uses Heron          | OK     | –    |
-| S3  | One []Shape loop prints type, area, perimeter with 2 decimals                     | OK     | –    |
-| C1  | Employee interface with GetDetails() string                                       | OK     | –    |
-| C2  | FullTimeEmployee and PartTimeEmployee both implement Employee                     | OK     | –    |
-| C3  | Company keeps map[uint64]Employee; NewCompany() *Company                          | OK     | –    |
-| C4  | AddEmployee refuses a duplicate ID                                                | OK     | –    |
-| C5  | ListEmployees prints the details of every employee                                | OK     | –    |
-| B1  | BankAccount has AccountNumber, HolderName, Balance (float64), a transaction slice | OK     | –    |
-| B2  | Deposit refuses 0 and negative amounts                                            | OK     | –    |
-| B3  | Withdraw refuses 0, negative and more than the balance                            | OK     | –    |
-| B4  | GetBalance() returns the balance                                                  | OK     | –    |
-| B5  | Only successful operations go into the history                                    | OK     | –    |
-| B6  | Menu: Deposit, Withdraw, Balance, Transaction history, Back                       | OK     | –    |
+`ListAvailableBooks` — the name clearly explains that the function displays only available books.
 
-### Fix before Sunday 23:59
+**The least clear name:**
 
-Nothing found in class.
+`e` — this name is not clear because it does not explain what the variable stores. `employee` would be easier to understand.
 
-### Ping-pong cards I answered
+## Requirements sweep
 
-| Card                          | Req. | Topic             | Result | My prediction | Did what A1 asks |
-| ----------------------------- | ---- | ----------------- | ------ | ------------- | ---------------- |
-| The star that does not matter | L3   | Pointer receivers | ~      | –             | –                |
-| One loop, four shapes         | S3   | Interfaces        | ✓      | –             | –                |
-| Which GetDetails?             | C5   | Interfaces        | ✓      | –             | –                |
+| ID | Requirement | Result |
+|---|---|---|
+| P1 | Four lowercase packages; only main.go has package main | OK |
+| P2 | go run . works and go vet ./... is clean | OK |
+| L1 | Book has ID, Title, Author and IsBorrowed | OK |
+| L2 | Library uses map[string]Book and NewLibrary() | OK |
+| L3 | AddBook refuses duplicate IDs | OK |
+| L4 | BorrowBook refuses missing or already borrowed books | OK |
+| L5 | ReturnBook refuses missing or not borrowed books | OK |
+| L6 | ListAvailableBooks shows only available books | OK |
+| L7 | Library menu has Add, Borrow, Return, List and Back | OK |
+| S1 | Shape interface has Area() and Perimeter() | OK |
+| S2 | Rectangle, Circle, Square and Triangle implement Shape; Triangle uses Heron's formula | OK |
+| S3 | One []Shape loop prints type, area and perimeter with 2 decimals | OK |
+| C1 | Employee interface has GetDetails() string | OK |
+| C2 | FullTimeEmployee and PartTimeEmployee implement Employee | OK |
+| C3 | Company uses map[uint64]Employee and NewCompany() | OK |
+| C4 | AddEmployee refuses duplicate IDs | OK |
+| C5 | ListEmployees prints every employee's details | OK |
+| B1 | BankAccount has account details, balance and transaction slice | OK |
+| B2 | Deposit refuses zero and negative amounts | OK |
+| B3 | Withdraw refuses zero, negative and amounts above balance | OK |
+| B4 | GetBalance() returns the balance | OK |
+| B5 | Only successful operations are added to history | OK |
+| B6 | Bank menu has Deposit, Withdraw, Balance, History and Back | OK |
 
-### Recall – my code from memory
+## Ping-pong cards
 
-| Question                                                                       | My answer                                  | Result |
-| ------------------------------------------------------------------------------ | ------------------------------------------ | ------ |
-| The exact name and type of the field where BankAccount keeps its transactions. | Transactions []Transaction                 | ✓      |
-| The exact error message when you borrow a book that does not exist.            | book 101 not found                         | ✓      |
-| Which of your BankAccount methods have a pointer receiver?                     | Deposit, Withdraw, GetBalance, ShowHistory | ✓      |
-| How does your Shapes loop print the type name (Rectangle, Circle…)?            | fmt.Printf("%T", shape)                    | ✓      |
-| Key type and value type of the map in Company.                                 | map[uint64]Employee                        | ✓      |
+| Card | Requirement | Topic | Result |
+|---|---|---|---|
+| The star that does not matter | L3 | Pointer receivers | Partially correct |
+| One loop, four shapes | S3 | Interfaces | Correct |
+| Which GetDetails? | C5 | Interfaces | Correct |
 
-### To revise before the Defence Quiz
+## Recall – my code from memory
 
-- Nothing marked weak today.
+| Question | My answer | Result |
+|---|---|---|
+| Exact transaction field name and type | Transactions []Transaction | Correct |
+| Error when borrowing a missing book | book 101 not found | Correct |
+| BankAccount pointer receiver methods | Deposit, Withdraw, GetBalance, ShowHistory | Correct |
+| How Shapes prints the type name | fmt.Printf("%T", shape) | Correct |
+| Company map key and value types | map[uint64]Employee | Correct |
 
-### What I changed after the checkpoint
+## Fix before Sunday 23:59
 
-(Write it here after you fix things, then commit.)
+Nothing found in class. No code fixes were required.
+
+## Defence Quiz preparation
+
+Nothing was marked weak during this checkpoint. I will review structs, maps, slices, methods, interfaces and error handling before the Defence Quiz.
+
+## What I changed after the checkpoint
+
+I updated `DECISIONS.md` with the checkpoint results and completed the explanations about my code. I also improved `README.md` by adding sample sessions for all four exercises. No changes to the Go source code were necessary because all official checks passed. I committed the documentation changes to Git after the checkpoint.
+
+---
+
+## Git history
+
+The project has at least five meaningful commits across two different days.
+
+- 17.12.2026 – initial project packages, README, project decisions, AI usage documentation and automated tests.
+- 18.12.2026 – week 2 review checkpoint.
+
+The `.git` folder is included in the final submission ZIP.

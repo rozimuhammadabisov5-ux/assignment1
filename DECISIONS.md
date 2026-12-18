@@ -1,43 +1,80 @@
-# DECISIONS
+## Checkpoint – week 2 practice, 18.12.2026
 
-## 1. Library
+Ruzimuhammad, SE-2501. Reviewer: Ramazan.
 
-I used a map to store books because each book has its own ID. This makes it easier to find a book.
+### Summary
 
-I tested adding, borrowing and returning a book. Everything worked correctly. When I borrowed a book, it disappeared from the available books list. After returning it, the book appeared again.
+- Ping-pong: answered 3 card(s) (✓ 2, ~ 1, ✗ 0), asked or judged 3.
+- Sabotage: found the bug in 0:03, 0 hint(s) – Deposit loses its star.
+- Change race: Hexagon – 3/3 tests in 0:07.
+- Recall: 5 of 5 answers about my code exactly right.
 
-## 2. Shapes
+### Official check (A1 handout)
 
-I used the Shape interface for different geometric shapes. Each shape has its own Area() and Perimeter() methods.
+| #   | Check                | Result | Note |
+| --- | -------------------- | ------ | ---- |
+| 1   | go run, menu, go vet | Passed | –    |
+| 2   | Library errors       | Passed | –    |
+| 3   | Shapes 3-4-5         | Passed | –    |
+| 4   | Bank edge cases      | Passed | –    |
 
-I tested Rectangle, Circle, Square and Triangle. The 3-4-5 triangle returned area 6.00 and perimeter 12.00.
+- The clearest name, and why: `ListAvailableBooks` — the name clearly explains that the function displays only available books.
+- The least clear name, and why: `e` — this name is not clear because it does not explain what the variable stores. `employee` would be easier to understand.
 
-## 3. Company
+#### Requirements sweep
 
-I used an Employee interface for different employee types. Full-time and part-time employees have different salary calculations.
+| ID  | Requirement                                                                       | Result | Note |
+| --- | --------------------------------------------------------------------------------- | ------ | ---- |
+| P1  | Four lowercase packages; only main.go has package main                            | OK     | –    |
+| P2  | go run . works and go vet ./... is clean                                          | OK     | –    |
+| L1  | Book has ID (string), Title, Author, IsBorrowed (bool)                            | OK     | –    |
+| L2  | Library keeps a map[string]Book; NewLibrary() *Library makes the map              | OK     | –    |
+| L3  | AddBook refuses a duplicate ID                                                    | OK     | –    |
+| L4  | BorrowBook refuses a missing or already borrowed book                             | OK     | –    |
+| L5  | ReturnBook refuses a missing or not borrowed book                                 | OK     | –    |
+| L6  | ListAvailableBooks shows only books that are not borrowed                         | OK     | –    |
+| L7  | Menu: Add, Borrow, Return, List available, Back                                   | OK     | –    |
+| S1  | Shape interface with Area() and Perimeter() (float64)                             | OK     | –    |
+| S2  | Rectangle, Circle, Square, Triangle implement Shape; triangle uses Heron          | OK     | –    |
+| S3  | One []Shape loop prints type, area, perimeter with 2 decimals                     | OK     | –    |
+| C1  | Employee interface with GetDetails() string                                       | OK     | –    |
+| C2  | FullTimeEmployee and PartTimeEmployee both implement Employee                     | OK     | –    |
+| C3  | Company keeps map[uint64]Employee; NewCompany() *Company                          | OK     | –    |
+| C4  | AddEmployee refuses a duplicate ID                                                | OK     | –    |
+| C5  | ListEmployees prints the details of every employee                                | OK     | –    |
+| B1  | BankAccount has AccountNumber, HolderName, Balance (float64), a transaction slice | OK     | –    |
+| B2  | Deposit refuses 0 and negative amounts                                            | OK     | –    |
+| B3  | Withdraw refuses 0, negative and more than the balance                            | OK     | –    |
+| B4  | GetBalance() returns the balance                                                  | OK     | –    |
+| B5  | Only successful operations go into the history                                    | OK     | –    |
+| B6  | Menu: Deposit, Withdraw, Balance, Transaction history, Back                       | OK     | –    |
 
-I also used a map to store employees by ID.
+### Fix before Sunday 23:59
 
-## 4. Bank
+Nothing found in class.
 
-I used a BankAccount struct to store account information and balance. Transactions are stored in a slice.
+### Ping-pong cards I answered
 
-I tested Deposit and Withdraw. After depositing 5000 and withdrawing 2000, the balance became 13000.
+| Card                          | Req. | Topic             | Result | My prediction | Did what A1 asks |
+| ----------------------------- | ---- | ----------------- | ------ | ------------- | ---------------- |
+| The star that does not matter | L3   | Pointer receivers | ~      | –             | –                |
+| One loop, four shapes         | S3   | Interfaces        | ✓      | –             | –                |
+| Which GetDetails?             | C5   | Interfaces        | ✓      | –             | –                |
 
-## 5. Code review and testing
+### Recall – my code from memory
 
-I checked my project myself.
+| Question                                                                       | My answer                                  | Result |
+| ------------------------------------------------------------------------------ | ------------------------------------------ | ------ |
+| The exact name and type of the field where BankAccount keeps its transactions. | Transactions []Transaction                 | ✓      |
+| The exact error message when you borrow a book that does not exist.            | book 101 not found                         | ✓      |
+| Which of your BankAccount methods have a pointer receiver?                     | Deposit, Withdraw, GetBalance, ShowHistory | ✓      |
+| How does your Shapes loop print the type name (Rectangle, Circle…)?            | fmt.Printf("%T", shape)                    | ✓      |
+| Key type and value type of the map in Company.                                 | map[uint64]Employee                        | ✓      |
 
-- The program starts with `go run .`.
-- Library book operations work correctly.
-- Shapes calculations give the expected results.
-- Bank balance and transaction history work correctly.
-- `go build ./...` and `go vet ./...` completed without errors.
+### To revise before the Defence Quiz
 
-The clearest name for me is `GetBalance()` because it clearly explains what the function returns.
+- Nothing marked weak today.
 
-One less clear name is `e` in the employee code. A name like `employee` would be easier to understand.
+### What I changed after the checkpoint
 
-## 6. What I would improve
-
-I would add more automated tests for the Library, Company and Bank packages. I would also improve input validation in the menus.
+(Write it here after you fix things, then commit.)
